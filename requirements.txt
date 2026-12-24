@@ -1,0 +1,8 @@
+pyyaml
+pydantic
+neo4j
+pytest
+python-dotenv
+redis
+streamlit
+pandas

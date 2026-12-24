@@ -1,0 +1,24 @@
+policy_id: "POL-AD-001"
+name: "Short Path to Domain Admin"
+description: "Detects users with short attack paths to Domain Admins and triggers AI triage."
+enabled: true
+
+# 1. شرایط جستجو در گراف (بدون هیچ عدد ثابتی در کد)
+graph_criteria:
+  target_role: "Domain Admins"
+  max_hops: 3
+  include_disabled_users: false
+
+# 2. فرمول و آستانه امتیازدهی ریسک (قابل تغییر توسط کاربر)
+risk_scoring:
+  base_score: 5.0
+  hop_penalty: 1.5      # به ازای هر قدم نزدیک‌تر، امتیاز بیشتر می‌شود
+  critical_threshold: 7.5
+
+# 3. گردش کار و اقدامات پویا (Workflow Actions)
+workflow:
+  on_critical:
+    - "TRIGGER_AI_AGENT"
+    - "LOG_HIGH_ALERT"
+  on_warning:
+    - "LOG_WARNING"
